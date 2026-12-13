@@ -597,6 +597,8 @@
     <Content Include="photo\yamaha_yz250f.jpg">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+    <None Include="Resources\settings--v2.jpg" />
+    <None Include="Resources\cewew.jpg" />
     <Content Include="result-_1_.ico" />
     <Content Include="аммкцм-converted.ico" />
     <None Include="Resources\pngfind.com-eyes-png-593921.png" />

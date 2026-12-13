@@ -113,6 +113,16 @@ namespace KP.Properties {
         /// <summary>
         ///   Поиск локализованного ресурса типа System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap cewew {
+            get {
+                object obj = ResourceManager.GetObject("cewew", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Поиск локализованного ресурса типа System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap cfmoto_250nk_abs {
             get {
                 object obj = ResourceManager.GetObject("cfmoto-250nk-abs", resourceCulture);
@@ -136,6 +146,16 @@ namespace KP.Properties {
         internal static System.Drawing.Bitmap pngfind_com_eyes_png_593921 {
             get {
                 object obj = ResourceManager.GetObject("pngfind.com-eyes-png-593921", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Поиск локализованного ресурса типа System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap settings__v2 {
+            get {
+                object obj = ResourceManager.GetObject("settings--v2", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
