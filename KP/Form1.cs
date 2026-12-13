@@ -101,12 +101,21 @@ namespace KP
 
 
             pictureBoxCaptcha.Visible = false;
+            this.pictureBoxCaptcha.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.pictureBoxCaptcha.Click += new System.EventHandler(this.pictureBoxCaptcha_Click);
+            this.label4.Text = "Введите код с картинки (нажмите на картинку для смены):";
             textBoxCaptcha.Visible = false;
             label4.Visible = false;
 
 
             loginBlockTimer.Interval = 1000;
             loginBlockTimer.Tick += LoginBlockTimer_Tick;
+        }
+
+        private void pictureBoxCaptcha_Click(object sender, EventArgs e)
+        {
+            if (blockTimeRemaining > 0) return;
+            SwitchCaptchaVariant();
         }
 
         private class UserAccountItem
