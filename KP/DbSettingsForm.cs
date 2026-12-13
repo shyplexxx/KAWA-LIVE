@@ -1,0 +1,114 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+using MySql.Data.MySqlClient;
+using KP.Properties;
+
+namespace KP
+{
+    public partial class DbSettingsForm : Form
+    {
+        public DbSettingsForm()
+        {
+            InitializeComponent();
+        }
+
+        private void DbSettingsForm_Load(object sender, EventArgs e)
+        {
+            txtHost.Text = Settings.Default.host;
+            txtUser.Text = Settings.Default.user;
+            txtPass.Text = Settings.Default.pass;
+        }
+
+        private void btnTest_Click(object sender, EventArgs e)
+        {
+            string host = txtHost.Text.Trim();
+            string user = txtUser.Text.Trim();
+            string pass = txtPass.Text;
+
+            if (string.IsNullOrWhiteSpace(host) || string.IsNullOrWhiteSpace(user))
+            {
+                ModernMessageBox.Show("Укажите адрес хоста и имя пользователя СУБД!", "Внимание", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            if (TryConnect(host, user, pass, out string err))
+            {
+                ModernMessageBox.ShowSuccess("Подключение к серверу СУБД успешно установлено!", "Проверка связи");
+            }
+            else
+            {
+                ModernMessageBox.Show($"Не удалось подключиться к серверу:\n{err}", "Ошибка подключения", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void btnCancel_Click(object sender, EventArgs e)
+        {
+            this.DialogResult = DialogResult.Cancel;
+            this.Close();
+        }
+
+        private void chkShowPass_CheckedChanged(object sender, EventArgs e)
+        {
+            txtPass.UseSystemPasswordChar = !chkShowPass.Checked;
+        }
+
+        private bool TryConnect(string host, string user, string pass, out string error)
+        {
+            try
+            {
+                string connStr = $"server={host};user={user};password={pass};charset=utf8mb4;";
+                using (var con = new MySqlConnection(connStr))
+                {
+                    con.Open();
+                    error = null;
+                    return true;
+                }
+            }
+            catch (Exception ex)
+            {
+                error = ex.Message;
+                return false;
+            }
+        }
+
+        private void btnSave_Click(object sender, EventArgs e)
+        {
+            string host = txtHost.Text.Trim();
+            string user = txtUser.Text.Trim();
+            string pass = txtPass.Text;
+
+            if (string.IsNullOrWhiteSpace(host) || string.IsNullOrWhiteSpace(user))
+            {
+                ModernMessageBox.Show("Заполните адрес хоста и логин учётной записи!", "Внимание", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            if (!TryConnect(host, user, pass, out string err))
+            {
+                DialogResult ask = ModernMessageBox.Show(
+                    $"Подключение с указанными данными не удалось:\n{err}\n\nВсё равно сохранить эти настройки?",
+                    "Предупреждение",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Warning
+                );
+                if (ask != DialogResult.Yes) return;
+            }
+
+            Settings.Default.host = host;
+            Settings.Default.user = user;
+            Settings.Default.pass = pass;
+            Settings.Default.Save();
+
+            ModernMessageBox.ShowSuccess("Настройки подключения к СУБД успешно сохранены!", "Сохранено");
+            this.DialogResult = DialogResult.OK;
+            this.Close();
+        }
+    }
+}
