@@ -595,5 +595,41 @@ namespace KP
         {
             new DbSettingsForm().ShowDialog(this);
         }
+
+        private void HandleSystemLockByInactivity()
+        {
+            if (this.InvokeRequired)
+            {
+                this.Invoke(new Action(HandleSystemLockByInactivity));
+                return;
+            }
+
+            // Закрываем все открытые дочерние формы и диалоги (AdminForm, ManagerForm, Kassir, справочники и т.д.)
+            for (int i = Application.OpenForms.Count - 1; i >= 0; i--)
+            {
+                Form frm = Application.OpenForms[i];
+                if (frm != this)
+                {
+                    frm.Close();
+                }
+            }
+
+            // Сбрасываем данные текущей сессии
+            SessionManager.CurrentUserId = 0;
+            SessionManager.CurrentUserFullName = string.Empty;
+            SessionManager.Urole = string.Empty;
+
+            ResetForm();
+            this.Show();
+            this.Activate();
+
+            ModernMessageBox.Show(
+                $"Сеанс работы заблокирован из-за отсутствия активности более {InactivityManager.Instance.TimeoutSeconds} сек.\nДля продолжения работы выполните повторную авторизацию.",
+                "Блокировка системы",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Warning
+            );
+        }
+
     }
 }
