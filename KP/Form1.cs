@@ -170,10 +170,14 @@ namespace KP
         {
             if (blockTimeRemaining > 0) return;
 
-            string login = comboBoxLogin.SelectedValue?.ToString()
-               ?? (comboBoxLogin.SelectedItem as UserAccountItem)?.Login
-               ?? string.Empty;
+            string login = comboBoxLogin.SelectedValue?.ToString() ?? string.Empty;
             string password = textBoxPassword.Text.Trim();
+
+            if (string.IsNullOrWhiteSpace(login) || string.IsNullOrWhiteSpace(password))
+            {
+                ModernMessageBox.Show("Выберите учётную запись и введите пароль!", "Предупреждение", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
 
 
             if (failedAttempts > 0)
@@ -229,16 +233,21 @@ namespace KP
             else
             {
                 failedAttempts++;
-                ModernMessageBox.Show("Неверный логин или пароль!", "Ошибка авторизации", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                ModernMessageBox.Show(
+                    "Вы ввели неверный логин или пароль. Пожалуйста, проверьте ещё раз введенные данные",
+                    "Ошибка авторизации",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error
+                );
 
                 ShowCaptcha();
-
 
                 if (failedAttempts > 1)
                 {
                     BlockFormAfterFailedAttempt();
                 }
             }
+
         }
 
         private bool EnsureServerConnection()
