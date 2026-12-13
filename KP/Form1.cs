@@ -108,6 +108,52 @@ namespace KP
             loginBlockTimer.Tick += LoginBlockTimer_Tick;
         }
 
+        private class UserAccountItem
+        {
+            public string FullName { get; set; }
+            public string Login { get; set; }
+            public override string ToString() => FullName;
+        }
+
+        private void LoadUsersIntoComboBox()
+        {
+            var items = new System.Collections.Generic.List<UserAccountItem>();
+
+            try
+            {
+                using (MySqlConnection conn = new MySqlConnection(GetConnectionString()))
+                {
+                    conn.Open();
+                    string query = "SELECT EmployeeFIO, EmployeeLogin FROM employee ORDER BY EmployeeFIO ASC";
+                    using (MySqlCommand cmd = new MySqlCommand(query, conn))
+                    using (MySqlDataReader reader = cmd.ExecuteReader())
+                    {
+                        while (reader.Read())
+                        {
+                            items.Add(new UserAccountItem
+                            {
+                                FullName = reader["EmployeeFIO"]?.ToString() ?? "",
+                                Login = reader["EmployeeLogin"]?.ToString() ?? ""
+                            });
+                        }
+                    }
+                }
+            }
+            catch
+            {
+                // Если БД недоступна или пуста — список не падает
+            }
+
+            comboBoxLogin.DataSource = null;
+            comboBoxLogin.DisplayMember = "FullName";
+            comboBoxLogin.ValueMember = "Login";
+            comboBoxLogin.DataSource = items;
+
+            if (comboBoxLogin.Items.Count > 0)
+                comboBoxLogin.SelectedIndex = 0;
+        }
+
+
         private void btnLogin_Click(object sender, EventArgs e)
         {
             if (blockTimeRemaining > 0) return;
