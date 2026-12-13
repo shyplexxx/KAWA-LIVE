@@ -471,11 +471,9 @@ namespace KP
 
         private void ResetForm()
         {
-            if (comboBoxLogin.Items.Count > 0)
-                comboBoxLogin.SelectedIndex = 0;
-
-            textBoxPassword.Text = "";
-            textBoxCaptcha.Text = "";
+            textBoxPassword.Clear();
+            textBoxCaptcha.Clear();
+            LoadUsersIntoComboBox();
             pictureBoxCaptcha.Visible = false;
             textBoxCaptcha.Visible = false;
             failedAttempts = 0;
