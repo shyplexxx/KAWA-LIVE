@@ -181,80 +181,47 @@ namespace KP
             }
         }
 
+        private bool EnsureServerConnection()
+        {
+            while (!BackupHelper.CanConnectToServer(out string serverError))
+            {
+                DialogResult res = ModernMessageBox.Show(
+                    $"Сбой подключения к серверу СУБД ({Settings.Default.host}):\n{serverError}\n\nОткрыть форму настройки строки подключения?",
+                    "Ошибка подключения к СУБД",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Error
+                );
+
+                if (res == DialogResult.Yes)
+                {
+                    using (var settingsForm = new DbSettingsForm())
+                    {
+                        settingsForm.ShowDialog(this);
+                    }
+                }
+                else
+                {
+                    return false;
+                }
+            }
+            return true;
+        }
+
         private async void Form1_Load(object sender, EventArgs e)
         {
 
             DS();
 
-
-            string server = Settings.Default.host;
-            string user = Settings.Default.user;
-            string pwd = Settings.Default.pass; ;
-            string db = Settings.Default.db;
-
-            string conn = $"server={server};user={user};password={pwd};database={db}";
-
-            using (MySqlConnection c = new MySqlConnection(conn))
+            if (!EnsureServerConnection())
             {
-                try
-                {
-                    c.Open();
-
-                }
-                catch (Exception ex)
-                {
-                    var askContract = ModernMessageBox.Show("Ошибка! Не удалось подключиться к БД, импортировать базу?", "Ошибка!", MessageBoxButtons.YesNo, MessageBoxIcon.Error);
-
-                    if (askContract == DialogResult.Yes)
-                    {
-                        using (var ofd = new OpenFileDialog())
-                        {
-                            ofd.Title = "Выберите файл резервной копии базы данных (.sql)";
-                            ofd.Filter = "SQL скрипты (*.sql)|*.sql|Все файлы (*.*)|*.*";
-                            ofd.InitialDirectory = BackupHelper.GetBackupFolder();
-                            ofd.CheckFileExists = true;
-                            ofd.RestoreDirectory = true;
-
-                            if (ofd.ShowDialog(this) == DialogResult.OK)
-                            {
-                                this.Enabled = false;
-                                this.Cursor = Cursors.WaitCursor;
-
-                                try
-                                {
-                                    string filePath = ofd.FileName;
-                                    await System.Threading.Tasks.Task.Run(() =>
-                                    {
-                                        BackupHelper.ImportDatabaseFromFile(filePath);
-                                    });
-
-                                    this.Cursor = Cursors.Default;
-                                    this.Enabled = true;
-
-                                    ModernMessageBox.ShowSuccess(
-                                        "База данных успешно импортирована!",
-                                        "Готово"
-                                    );
-
-                                }
-                                catch (Exception exx)
-                                {
-                                    this.Cursor = Cursors.Default;
-                                    this.Enabled = true;
-
-                                    ModernMessageBox.Show(
-                                        $"Не удалось импортировать базу данных:\n{exx.Message}",
-                                        "Ошибка импорта",
-                                        MessageBoxButtons.OK,
-                                        MessageBoxIcon.Error
-                                    );
-                                }
-                            }
-                        }
-                    }
-                }
-
+                Application.Exit();
+                return;
             }
+
+
+
+
+
         }
 
 
