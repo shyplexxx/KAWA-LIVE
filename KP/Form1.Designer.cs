@@ -32,7 +32,6 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form1));
             this.tlpMain = new System.Windows.Forms.TableLayoutPanel();
             this.panelLeft = new System.Windows.Forms.Panel();
-            this.pictureBoxBrand = new System.Windows.Forms.PictureBox();
             this.pnlRightWrapper = new System.Windows.Forms.Panel();
             this.tlpForm = new System.Windows.Forms.TableLayoutPanel();
             this.label1 = new System.Windows.Forms.Label();
@@ -44,17 +43,19 @@
             this.label5 = new System.Windows.Forms.Label();
             this.label4 = new System.Windows.Forms.Label();
             this.tlpCaptcha = new System.Windows.Forms.TableLayoutPanel();
-            this.pictureBoxCaptcha = new System.Windows.Forms.PictureBox();
             this.textBoxCaptcha = new System.Windows.Forms.TextBox();
             this.btnLogin = new System.Windows.Forms.Button();
             this.button2 = new System.Windows.Forms.Button();
             this.loginBlockTimer = new System.Windows.Forms.Timer(this.components);
+            this.pictureBoxBrand = new System.Windows.Forms.PictureBox();
+            this.pictureBoxCaptcha = new System.Windows.Forms.PictureBox();
+            this.label6 = new System.Windows.Forms.Label();
             this.tlpMain.SuspendLayout();
             this.panelLeft.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBoxBrand)).BeginInit();
             this.pnlRightWrapper.SuspendLayout();
             this.tlpForm.SuspendLayout();
             this.tlpCaptcha.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBoxBrand)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBoxCaptcha)).BeginInit();
             this.SuspendLayout();
             // 
@@ -86,21 +87,10 @@
             this.panelLeft.Size = new System.Drawing.Size(559, 690);
             this.panelLeft.TabIndex = 64;
             // 
-            // pictureBoxBrand
-            // 
-            this.pictureBoxBrand.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pictureBoxBrand.Image = global::KP.Properties.Resources.zforce_sport_r_newblack;
-            this.pictureBoxBrand.Location = new System.Drawing.Point(44, 30);
-            this.pictureBoxBrand.Margin = new System.Windows.Forms.Padding(0);
-            this.pictureBoxBrand.Name = "pictureBoxBrand";
-            this.pictureBoxBrand.Size = new System.Drawing.Size(471, 630);
-            this.pictureBoxBrand.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pictureBoxBrand.TabIndex = 0;
-            this.pictureBoxBrand.TabStop = false;
-            // 
             // pnlRightWrapper
             // 
             this.pnlRightWrapper.BackColor = System.Drawing.Color.White;
+            this.pnlRightWrapper.Controls.Add(this.label6);
             this.pnlRightWrapper.Controls.Add(this.tlpForm);
             this.pnlRightWrapper.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pnlRightWrapper.Location = new System.Drawing.Point(559, 0);
@@ -270,19 +260,6 @@
             this.tlpCaptcha.Size = new System.Drawing.Size(492, 64);
             this.tlpCaptcha.TabIndex = 67;
             // 
-            // pictureBoxCaptcha
-            // 
-            this.pictureBoxCaptcha.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(245)))), ((int)(((byte)(249)))));
-            this.pictureBoxCaptcha.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.pictureBoxCaptcha.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pictureBoxCaptcha.Location = new System.Drawing.Point(0, 0);
-            this.pictureBoxCaptcha.Margin = new System.Windows.Forms.Padding(0, 0, 12, 0);
-            this.pictureBoxCaptcha.Name = "pictureBoxCaptcha";
-            this.pictureBoxCaptcha.Size = new System.Drawing.Size(199, 64);
-            this.pictureBoxCaptcha.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pictureBoxCaptcha.TabIndex = 61;
-            this.pictureBoxCaptcha.TabStop = false;
-            // 
             // textBoxCaptcha
             // 
             this.textBoxCaptcha.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
@@ -338,6 +315,42 @@
             // 
             this.loginBlockTimer.Tick += new System.EventHandler(this.LoginBlockTimer_Tick);
             // 
+            // pictureBoxBrand
+            // 
+            this.pictureBoxBrand.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pictureBoxBrand.Image = global::KP.Properties.Resources.zforce_sport_r_newblack;
+            this.pictureBoxBrand.Location = new System.Drawing.Point(44, 30);
+            this.pictureBoxBrand.Margin = new System.Windows.Forms.Padding(0);
+            this.pictureBoxBrand.Name = "pictureBoxBrand";
+            this.pictureBoxBrand.Size = new System.Drawing.Size(471, 630);
+            this.pictureBoxBrand.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBoxBrand.TabIndex = 0;
+            this.pictureBoxBrand.TabStop = false;
+            // 
+            // pictureBoxCaptcha
+            // 
+            this.pictureBoxCaptcha.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(245)))), ((int)(((byte)(249)))));
+            this.pictureBoxCaptcha.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.pictureBoxCaptcha.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pictureBoxCaptcha.Location = new System.Drawing.Point(0, 0);
+            this.pictureBoxCaptcha.Margin = new System.Windows.Forms.Padding(0, 0, 12, 0);
+            this.pictureBoxCaptcha.Name = "pictureBoxCaptcha";
+            this.pictureBoxCaptcha.Size = new System.Drawing.Size(199, 64);
+            this.pictureBoxCaptcha.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBoxCaptcha.TabIndex = 61;
+            this.pictureBoxCaptcha.TabStop = false;
+            // 
+            // label6
+            // 
+            this.label6.AutoSize = true;
+            this.label6.Font = new System.Drawing.Font("Segoe UI Semibold", 9.5F, System.Drawing.FontStyle.Bold);
+            this.label6.Location = new System.Drawing.Point(536, 9);
+            this.label6.Name = "label6";
+            this.label6.Size = new System.Drawing.Size(93, 21);
+            this.label6.TabIndex = 1;
+            this.label6.Text = "Настройки";
+            this.label6.Click += new System.EventHandler(this.label6_Click);
+            // 
             // Form1
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
@@ -355,12 +368,13 @@
             this.Shown += new System.EventHandler(this.Form1_Shown);
             this.tlpMain.ResumeLayout(false);
             this.panelLeft.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBoxBrand)).EndInit();
             this.pnlRightWrapper.ResumeLayout(false);
+            this.pnlRightWrapper.PerformLayout();
             this.tlpForm.ResumeLayout(false);
             this.tlpForm.PerformLayout();
             this.tlpCaptcha.ResumeLayout(false);
             this.tlpCaptcha.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBoxBrand)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBoxCaptcha)).EndInit();
             this.ResumeLayout(false);
 
@@ -385,6 +399,7 @@
         private System.Windows.Forms.PictureBox pictureBoxBrand;
         private System.Windows.Forms.Label labelSubtitle;
         private System.Windows.Forms.Label label5;
+        private System.Windows.Forms.Label label6;
     }
 }
 

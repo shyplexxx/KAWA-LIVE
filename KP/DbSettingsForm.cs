@@ -9,6 +9,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using MySql.Data.MySqlClient;
 using KP.Properties;
+using System.Configuration;
 
 namespace KP
 {
@@ -21,6 +22,9 @@ namespace KP
 
         private void DbSettingsForm_Load(object sender, EventArgs e)
         {
+            InactivityManager.Instance.LoadTimeoutFromConfig();
+            numTimeout.Value = Math.Max(numTimeout.Minimum, Math.Min(numTimeout.Maximum, InactivityManager.Instance.TimeoutSeconds));
+
             txtHost.Text = Settings.Default.host;
             txtUser.Text = Settings.Default.user;
             txtPass.Text = Settings.Default.pass;
@@ -105,6 +109,18 @@ namespace KP
             Settings.Default.user = user;
             Settings.Default.pass = pass;
             Settings.Default.Save();
+
+            int newTimeout = (int)numTimeout.Value;
+            Configuration config = ConfigurationManager.OpenExeConfiguration(ConfigurationUserLevel.None);
+            if (config.AppSettings.Settings["InactivityTimeoutSeconds"] != null)
+                config.AppSettings.Settings["InactivityTimeoutSeconds"].Value = newTimeout.ToString();
+            else
+                config.AppSettings.Settings.Add("InactivityTimeoutSeconds", newTimeout.ToString());
+            config.Save(ConfigurationSaveMode.Modified);
+            ConfigurationManager.RefreshSection("appSettings");
+
+            InactivityManager.Instance.TimeoutSeconds = newTimeout;
+
 
             ModernMessageBox.ShowSuccess("Настройки подключения к СУБД успешно сохранены!", "Сохранено");
             this.DialogResult = DialogResult.OK;
