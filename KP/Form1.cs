@@ -186,7 +186,7 @@ namespace KP
 
             if (string.IsNullOrWhiteSpace(login) || string.IsNullOrWhiteSpace(password))
             {
-                ModernMessageBox.Show("Выберите учётную запись и введите пароль!", "Предупреждение", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                ModernMessageBox.Show("Выберите учётную запись и введите пароль! ", "Предупреждение", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
