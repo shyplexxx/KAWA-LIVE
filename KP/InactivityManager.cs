@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -12,9 +13,8 @@ namespace KP
         private static InactivityManager _instance;
         private readonly Timer _inactivityTimer;
         private int _timeoutSeconds = 30;
-        private bool _isLocked = false;
+        private bool _isRunning = false;
 
-        // Константы сообщений Windows (мышь и клавиатура)
         private const int WM_MOUSEMOVE = 0x0200;
         private const int WM_LBUTTONDOWN = 0x0201;
         private const int WM_RBUTTONDOWN = 0x0204;
@@ -28,7 +28,7 @@ namespace KP
         private InactivityManager()
         {
             _inactivityTimer = new Timer();
-            _inactivityTimer.Interval = _timeoutSeconds * 1000;
+            LoadTimeoutFromConfig();
             _inactivityTimer.Tick += InactivityTimer_Tick;
         }
 
@@ -40,6 +40,64 @@ namespace KP
                     _instance = new InactivityManager();
                 return _instance;
             }
+        }
+
+        public int TimeoutSeconds
+        {
+            get => _timeoutSeconds;
+            set
+            {
+                _timeoutSeconds = value < 5 ? 5 : value;
+                _inactivityTimer.Interval = _timeoutSeconds * 1000;
+                if (_isRunning)
+                {
+                    ResetTimer();
+                }
+            }
+        }
+
+        public void LoadTimeoutFromConfig()
+        {
+            string raw = ConfigurationManager.AppSettings["InactivityTimeoutSeconds"];
+            if (int.TryParse(raw, out int sec) && sec >= 5)
+            {
+                TimeoutSeconds = sec;
+            }
+            else
+            {
+                TimeoutSeconds = 30;
+            }
+        }
+
+        public void Start()
+        {
+            if (_isRunning) return;
+            LoadTimeoutFromConfig();
+            _isRunning = true;
+            Application.AddMessageFilter(this);
+            _inactivityTimer.Interval = _timeoutSeconds * 1000;
+            _inactivityTimer.Start();
+        }
+
+        public void Stop()
+        {
+            if (!_isRunning) return;
+            _isRunning = false;
+            _inactivityTimer.Stop();
+            Application.RemoveMessageFilter(this);
+        }
+
+        public void ResetTimer()
+        {
+            if (!_isRunning) return;
+            _inactivityTimer.Stop();
+            _inactivityTimer.Start();
+        }
+
+        private void InactivityTimer_Tick(object sender, EventArgs e)
+        {
+            Stop();
+            OnUserInactive?.Invoke();
         }
 
         public bool PreFilterMessage(ref Message m)
