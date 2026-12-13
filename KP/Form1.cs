@@ -481,18 +481,30 @@ namespace KP
         {
             blockTimeRemaining = 10;
             btnLogin.Enabled = false;
+            comboBoxLogin.Enabled = false;
+            textBoxPassword.Enabled = false;
+            textBoxCaptcha.Enabled = false;
+            btnLogin.Text = $"Подождите ({blockTimeRemaining} сек.)";
             loginBlockTimer.Start();
-            ModernMessageBox.Show("Система временно заблокирована. Подождите 10 секунд.", "Блокировка", MessageBoxButtons.OK, MessageBoxIcon.Stop);
+            ModernMessageBox.Show("Система временно заблокирована на 10 секунд из-за неверной попытки входа с CAPTCHA.", "Блокировка", MessageBoxButtons.OK, MessageBoxIcon.Stop);
         }
 
         private void LoginBlockTimer_Tick(object sender, EventArgs e)
         {
             blockTimeRemaining--;
-            if (blockTimeRemaining <= 0)
+            if (blockTimeRemaining > 0)
+            {
+                btnLogin.Text = $"Подождите ({blockTimeRemaining} сек.)";
+            }
+            else
             {
                 loginBlockTimer.Stop();
+                btnLogin.Text = "Войти в систему";
                 btnLogin.Enabled = true;
-                ShowCaptcha();
+                comboBoxLogin.Enabled = true;
+                textBoxPassword.Enabled = true;
+                textBoxCaptcha.Enabled = true;
+                SwitchCaptchaVariant();
             }
         }
 
