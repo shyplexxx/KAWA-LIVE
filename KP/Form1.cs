@@ -346,6 +346,19 @@ namespace KP
 
         private bool TryAuthenticate(string login, string password)
         {
+            string defLogin = ConfigurationManager.AppSettings["DefaultAdminLogin"] ?? "admin";
+            string defPass = ConfigurationManager.AppSettings["DefaultAdminPassword"] ?? "admin";
+            string defFio = ConfigurationManager.AppSettings["DefaultAdminFIO"] ?? "Администратор системы";
+
+            if (string.Equals(login, defLogin, StringComparison.OrdinalIgnoreCase) && password == defPass)
+            {
+                SessionManager.CurrentUserFullName = defFio;
+                SessionManager.Urole = "1"; // Права администратора (открывает AdminForm)
+                SessionManager.CurrentUserId = 0; // Не хранится в БД
+                SessionManager.IsGuest = false;
+                return true;
+            }
+
 
             using (MySqlConnection conn = new MySqlConnection(GetConnectionString()))
             {
