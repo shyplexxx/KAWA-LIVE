@@ -101,12 +101,21 @@ namespace KP
 
 
             pictureBoxCaptcha.Visible = false;
+            this.pictureBoxCaptcha.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.pictureBoxCaptcha.Click += new System.EventHandler(this.pictureBoxCaptcha_Click);
+            this.label4.Text = "Введите код с картинки (нажмите на картинку для смены):";
             textBoxCaptcha.Visible = false;
             label4.Visible = false;
 
 
             loginBlockTimer.Interval = 1000;
             loginBlockTimer.Tick += LoginBlockTimer_Tick;
+        }
+
+        private void pictureBoxCaptcha_Click(object sender, EventArgs e)
+        {
+            if (blockTimeRemaining > 0) return;
+            SwitchCaptchaVariant();
         }
 
         private class UserAccountItem
@@ -438,14 +447,33 @@ namespace KP
             return false;
         }
 
+        private int currentCaptchaVariantIndex = 0;
         private void ShowCaptcha()
         {
             currentCaptchaText = CaptchaHelper.GenerateText();
-            pictureBoxCaptcha.Image = CaptchaHelper.GenerateImage(currentCaptchaText, pictureBoxCaptcha.Width, pictureBoxCaptcha.Height);
+            CaptchaVariant variant = (CaptchaVariant)(currentCaptchaVariantIndex % CaptchaHelper.VariantsCount);
+
+            if (pictureBoxCaptcha.Image != null)
+            {
+                pictureBoxCaptcha.Image.Dispose();
+            }
+
+            pictureBoxCaptcha.Image = CaptchaHelper.GenerateImage(
+                currentCaptchaText,
+                pictureBoxCaptcha.Width,
+                pictureBoxCaptcha.Height,
+                variant
+            );
+
             pictureBoxCaptcha.Visible = true;
             textBoxCaptcha.Visible = true;
             textBoxCaptcha.Text = "";
             label4.Visible = true;
+        }
+        private void SwitchCaptchaVariant()
+        {
+            currentCaptchaVariantIndex = (currentCaptchaVariantIndex + 1) % CaptchaHelper.VariantsCount;
+            ShowCaptcha();
         }
 
 
