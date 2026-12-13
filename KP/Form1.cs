@@ -511,12 +511,17 @@ namespace KP
 
         private void ResetForm()
         {
+            failedAttempts = 0;
+            blockTimeRemaining = 0;
+            loginBlockTimer.Stop();
+            btnLogin.Text = "Войти в систему";
+            btnLogin.Enabled = true;
             textBoxPassword.Clear();
             textBoxCaptcha.Clear();
-            LoadUsersIntoComboBox();
             pictureBoxCaptcha.Visible = false;
             textBoxCaptcha.Visible = false;
-            failedAttempts = 0;
+            label4.Visible = false;
+            LoadUsersIntoComboBox();
         }
 
         private void button2_Click(object sender, EventArgs e)
