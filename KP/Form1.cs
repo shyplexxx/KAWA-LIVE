@@ -218,6 +218,7 @@ namespace KP
                 return;
             }
 
+            await EnsureDatabaseExistsAsync();
 
 
 

@@ -3,6 +3,7 @@ using System.IO;
 using System.Linq;
 using MySql.Data.MySqlClient;
 using KP.Properties;
+using System.Windows.Forms;
 
 namespace KP
 {
