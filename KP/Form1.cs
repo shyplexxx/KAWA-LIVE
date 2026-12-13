@@ -89,7 +89,7 @@ namespace KP
             this.label4.Margin = new System.Windows.Forms.Padding(2, 0, 0, 0);
 
             // 3. Поля ввода, капчу и кнопки сдвигаем на 6 px вправо, чтобы левая рамка совпала с текстом
-            this.textBoxLogin.Margin = new System.Windows.Forms.Padding(6, 4, 0, 0);
+            this.comboBoxLogin.Margin = new System.Windows.Forms.Padding(6, 4, 0, 0);
             this.textBoxPassword.Margin = new System.Windows.Forms.Padding(6, 4, 0, 0);
             this.tlpCaptcha.Margin = new System.Windows.Forms.Padding(6, 4, 0, 0);
             this.btnLogin.Margin = new System.Windows.Forms.Padding(6, 0, 0, 0);
@@ -108,11 +108,59 @@ namespace KP
             loginBlockTimer.Tick += LoginBlockTimer_Tick;
         }
 
+        private class UserAccountItem
+        {
+            public string FullName { get; set; }
+            public string Login { get; set; }
+            public override string ToString() => FullName;
+        }
+
+        private void LoadUsersIntoComboBox()
+        {
+            var items = new System.Collections.Generic.List<UserAccountItem>();
+
+            try
+            {
+                using (MySqlConnection conn = new MySqlConnection(GetConnectionString()))
+                {
+                    conn.Open();
+                    string query = "SELECT EmployeeFIO, EmployeeLogin FROM employee ORDER BY EmployeeFIO ASC";
+                    using (MySqlCommand cmd = new MySqlCommand(query, conn))
+                    using (MySqlDataReader reader = cmd.ExecuteReader())
+                    {
+                        while (reader.Read())
+                        {
+                            items.Add(new UserAccountItem
+                            {
+                                FullName = reader["EmployeeFIO"]?.ToString() ?? "",
+                                Login = reader["EmployeeLogin"]?.ToString() ?? ""
+                            });
+                        }
+                    }
+                }
+            }
+            catch
+            {
+                // Если БД недоступна или пуста — список не падает
+            }
+
+            comboBoxLogin.DataSource = null;
+            comboBoxLogin.DisplayMember = "FullName";
+            comboBoxLogin.ValueMember = "Login";
+            comboBoxLogin.DataSource = items;
+
+            if (comboBoxLogin.Items.Count > 0)
+                comboBoxLogin.SelectedIndex = 0;
+        }
+
+
         private void btnLogin_Click(object sender, EventArgs e)
         {
             if (blockTimeRemaining > 0) return;
 
-            string login = textBoxLogin.Text.Trim();
+            string login = comboBoxLogin.SelectedValue?.ToString()
+               ?? (comboBoxLogin.SelectedItem as UserAccountItem)?.Login
+               ?? string.Empty;
             string password = textBoxPassword.Text.Trim();
 
 
@@ -209,6 +257,8 @@ namespace KP
 
         private async void Form1_Load(object sender, EventArgs e)
         {
+            LoadUsersIntoComboBox();
+
 
             DS();
 
@@ -387,7 +437,9 @@ namespace KP
 
         private void ResetForm()
         {
-            textBoxLogin.Text = "";
+            if (comboBoxLogin.Items.Count > 0)
+                comboBoxLogin.SelectedIndex = 0;
+
             textBoxPassword.Text = "";
             textBoxCaptcha.Text = "";
             pictureBoxCaptcha.Visible = false;

@@ -38,7 +38,7 @@
             this.label1 = new System.Windows.Forms.Label();
             this.labelSubtitle = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
-            this.textBoxLogin = new System.Windows.Forms.TextBox();
+            this.comboBoxLogin = new System.Windows.Forms.ComboBox();
             this.label2 = new System.Windows.Forms.Label();
             this.textBoxPassword = new System.Windows.Forms.TextBox();
             this.label5 = new System.Windows.Forms.Label();
@@ -118,7 +118,7 @@
             this.tlpForm.Controls.Add(this.label1, 0, 1);
             this.tlpForm.Controls.Add(this.labelSubtitle, 0, 2);
             this.tlpForm.Controls.Add(this.label3, 0, 3);
-            this.tlpForm.Controls.Add(this.textBoxLogin, 0, 4);
+            this.tlpForm.Controls.Add(this.comboBoxLogin, 0, 2);
             this.tlpForm.Controls.Add(this.label2, 0, 5);
             this.tlpForm.Controls.Add(this.textBoxPassword, 0, 6);
             this.tlpForm.Controls.Add(this.label5, 0, 7);
@@ -165,10 +165,10 @@
             this.labelSubtitle.Dock = System.Windows.Forms.DockStyle.Fill;
             this.labelSubtitle.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.labelSubtitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
-            this.labelSubtitle.Location = new System.Drawing.Point(0, 61);
+            this.labelSubtitle.Location = new System.Drawing.Point(0, 103);
             this.labelSubtitle.Margin = new System.Windows.Forms.Padding(0, 3, 0, 0);
             this.labelSubtitle.Name = "labelSubtitle";
-            this.labelSubtitle.Size = new System.Drawing.Size(492, 39);
+            this.labelSubtitle.Size = new System.Drawing.Size(492, 22);
             this.labelSubtitle.TabIndex = 65;
             this.labelSubtitle.Text = "Введите учетные данные для продолжения";
             // 
@@ -177,26 +177,28 @@
             this.label3.Dock = System.Windows.Forms.DockStyle.Fill;
             this.label3.Font = new System.Drawing.Font("Segoe UI Semibold", 9.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.label3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(65)))), ((int)(((byte)(85)))));
-            this.label3.Location = new System.Drawing.Point(0, 100);
+            this.label3.Location = new System.Drawing.Point(0, 125);
             this.label3.Margin = new System.Windows.Forms.Padding(0);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(492, 25);
+            this.label3.Size = new System.Drawing.Size(492, 36);
             this.label3.TabIndex = 57;
             this.label3.Text = "Логин";
             this.label3.TextAlign = System.Drawing.ContentAlignment.BottomLeft;
             // 
-            // textBoxLogin
+            // comboBoxLogin
             // 
-            this.textBoxLogin.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(250)))), ((int)(((byte)(252)))));
-            this.textBoxLogin.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.textBoxLogin.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.textBoxLogin.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.textBoxLogin.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
-            this.textBoxLogin.Location = new System.Drawing.Point(0, 129);
-            this.textBoxLogin.Margin = new System.Windows.Forms.Padding(0, 4, 0, 0);
-            this.textBoxLogin.Name = "textBoxLogin";
-            this.textBoxLogin.Size = new System.Drawing.Size(492, 34);
-            this.textBoxLogin.TabIndex = 56;
+            this.comboBoxLogin.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(248)))), ((int)(((byte)(250)))), ((int)(((byte)(252)))));
+            this.comboBoxLogin.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.comboBoxLogin.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.comboBoxLogin.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.comboBoxLogin.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.comboBoxLogin.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
+            this.comboBoxLogin.FormattingEnabled = true;
+            this.comboBoxLogin.Location = new System.Drawing.Point(0, 62);
+            this.comboBoxLogin.Margin = new System.Windows.Forms.Padding(0, 4, 0, 0);
+            this.comboBoxLogin.Name = "comboBoxLogin";
+            this.comboBoxLogin.Size = new System.Drawing.Size(492, 36);
+            this.comboBoxLogin.TabIndex = 56;
             // 
             // label2
             // 
@@ -375,7 +377,7 @@
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.TextBox textBoxPassword;
         private System.Windows.Forms.Label label3;
-        private System.Windows.Forms.TextBox textBoxLogin;
+        private System.Windows.Forms.ComboBox comboBoxLogin;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Button btnLogin;
         private System.Windows.Forms.Timer loginBlockTimer;
