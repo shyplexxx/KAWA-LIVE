@@ -156,6 +156,7 @@
             this.chkShowPass.Size = new System.Drawing.Size(150, 24);
             this.chkShowPass.TabIndex = 3;
             this.chkShowPass.Text = "Показать пароль";
+            this.chkShowPass.CheckedChanged += new System.EventHandler(this.chkShowPass_CheckedChanged);
             // 
             // btnTest
             // 
