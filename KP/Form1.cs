@@ -218,14 +218,68 @@ namespace KP
                 return;
             }
 
+            await EnsureDatabaseExistsAsync();
 
 
 
 
         }
 
+        private async System.Threading.Tasks.Task EnsureDatabaseExistsAsync()
+        {
+            if (BackupHelper.DatabaseExists()) return;
 
-        
+            DialogResult ask = ModernMessageBox.Show(
+                $"База данных «{Settings.Default.db}» отсутствует на сервере.\nСоздать и заполнить базу данных из резервного SQL-скрипта?",
+                "База данных не найдена",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Warning
+            );
+
+            if (ask != DialogResult.Yes) return;
+
+            string dumpToImport = BackupHelper.GetDefaultDumpPath();
+
+            // Если эталонный дамп не найден автоматически — предлагаем выбрать файл через OpenFileDialog
+            if (string.IsNullOrEmpty(dumpToImport))
+            {
+                using (var ofd = new OpenFileDialog())
+                {
+                    ofd.Title = "Выберите SQL-скрипт для создания базы данных";
+                    ofd.Filter = "SQL скрипты (*.sql)|*.sql";
+                    ofd.InitialDirectory = BackupHelper.GetBackupFolder();
+                    ofd.CheckFileExists = true;
+                    if (ofd.ShowDialog(this) != DialogResult.OK) return;
+                    dumpToImport = ofd.FileName;
+                }
+            }
+
+            this.Enabled = false;
+            this.Cursor = Cursors.WaitCursor;
+
+            try
+            {
+                await System.Threading.Tasks.Task.Run(() =>
+                {
+                    BackupHelper.ImportDatabaseFromFile(dumpToImport);
+                });
+
+                this.Cursor = Cursors.Default;
+                this.Enabled = true;
+
+                ModernMessageBox.ShowSuccess("База данных успешно создана и заполнена!", "Готово");
+            }
+            catch (Exception ex)
+            {
+                this.Cursor = Cursors.Default;
+                this.Enabled = true;
+                ModernMessageBox.Show($"Ошибка при создании базы данных:\n{ex.Message}", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+
+
+
 
 
         private bool TryAuthenticate(string login, string password)
