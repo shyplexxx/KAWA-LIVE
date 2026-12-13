@@ -56,6 +56,8 @@ namespace KP
         public Form1()
         {
             InitializeComponent();
+            InactivityManager.OnUserInactive += HandleSystemLockByInactivity;
+
             // 1. Возвращаем button2 родной светлый стиль (как было изначально)
             this.button2.BackColor = System.Drawing.Color.FromArgb(248, 250, 252);
             this.button2.ForeColor = System.Drawing.Color.FromArgb(71, 85, 105);
@@ -184,7 +186,7 @@ namespace KP
 
             if (string.IsNullOrWhiteSpace(login) || string.IsNullOrWhiteSpace(password))
             {
-                ModernMessageBox.Show("Выберите учётную запись и введите пароль!", "Предупреждение", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                ModernMessageBox.Show("Выберите учётную запись и введите пароль! ", "Предупреждение", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
@@ -204,37 +206,49 @@ namespace KP
                 if(SessionManager.Urole == "1")
                 {
                     failedAttempts = 0;
+                    InactivityManager.Instance.Start();
                     this.Hide();
 
-                    AdminForm mainForm = new AdminForm();
-                    mainForm.ShowDialog();
+                    using (AdminForm mainForm = new AdminForm())
+                    {
+                        mainForm.ShowDialog();
+                    }
 
-                    this.Close();
+                    InactivityManager.Instance.Stop();
                     ResetForm();
+                    this.Show();
                 }
 
                 if(SessionManager.Urole == "2")
                 {
                     failedAttempts = 0;
+                    InactivityManager.Instance.Start();
                     this.Hide();
 
-                    ManagerForm mainForm = new ManagerForm();
-                    mainForm.ShowDialog();
+                    using (AdminForm mainForm = new AdminForm())
+                    {
+                        mainForm.ShowDialog();
+                    }
 
-                    this.Close();
+                    InactivityManager.Instance.Stop();
                     ResetForm();
+                    this.Show();
                 }
 
                 if (SessionManager.Urole == "3")
                 {
                     failedAttempts = 0;
+                    InactivityManager.Instance.Start();
                     this.Hide();
 
-                    Kassir mainForm = new Kassir();
-                    mainForm.ShowDialog();
+                    using (AdminForm mainForm = new AdminForm())
+                    {
+                        mainForm.ShowDialog();
+                    }
 
-                    this.Close();
+                    InactivityManager.Instance.Stop();
                     ResetForm();
+                    this.Show();
                 }
 
 
@@ -595,5 +609,45 @@ namespace KP
         {
             new DbSettingsForm().ShowDialog(this);
         }
+
+        private void HandleSystemLockByInactivity()
+        {
+            if (this.IsDisposed) return;
+
+            if (this.InvokeRequired)
+            {
+                this.Invoke(new Action(HandleSystemLockByInactivity));
+                return;
+            }
+
+            // Закрываем все дочерние формы и диалоги, кроме самой Form1
+            for (int i = Application.OpenForms.Count - 1; i >= 0; i--)
+            {
+                Form frm = Application.OpenForms[i];
+                if (frm != null && frm != this && !frm.IsDisposed)
+                {
+                    frm.Close();
+                }
+            }
+
+            if (this.IsDisposed) return;
+
+            SessionManager.CurrentUserId = 0;
+            SessionManager.CurrentUserFullName = string.Empty;
+            SessionManager.Urole = string.Empty;
+
+            ResetForm();
+            this.Show();
+            this.Activate();
+
+            ModernMessageBox.Show(
+                $"Сеанс работы заблокирован из-за отсутствия активности более {InactivityManager.Instance.TimeoutSeconds} сек.\nДля продолжения работы выполните повторную авторизацию.",
+                "Блокировка системы",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Warning
+            );
+        }
+
+
     }
 }
