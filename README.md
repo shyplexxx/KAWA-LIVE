@@ -36,7 +36,7 @@
 
 1. Клонируйте репозиторий:
    ```bash
-   git clone https://github.com
+   git clone https://github.com/shyplexxx/KAWA-LIVE
    ```
 2. Откройте решение **`KP.slnx`** (или `.sln`) в **Microsoft Visual Studio 2022/2026**.
 3. Убедитесь, что служба **MySQL Server** запущена.
