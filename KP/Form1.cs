@@ -438,14 +438,33 @@ namespace KP
             return false;
         }
 
+        private int currentCaptchaVariantIndex = 0;
         private void ShowCaptcha()
         {
             currentCaptchaText = CaptchaHelper.GenerateText();
-            pictureBoxCaptcha.Image = CaptchaHelper.GenerateImage(currentCaptchaText, pictureBoxCaptcha.Width, pictureBoxCaptcha.Height);
+            CaptchaVariant variant = (CaptchaVariant)(currentCaptchaVariantIndex % CaptchaHelper.VariantsCount);
+
+            if (pictureBoxCaptcha.Image != null)
+            {
+                pictureBoxCaptcha.Image.Dispose();
+            }
+
+            pictureBoxCaptcha.Image = CaptchaHelper.GenerateImage(
+                currentCaptchaText,
+                pictureBoxCaptcha.Width,
+                pictureBoxCaptcha.Height,
+                variant
+            );
+
             pictureBoxCaptcha.Visible = true;
             textBoxCaptcha.Visible = true;
             textBoxCaptcha.Text = "";
             label4.Visible = true;
+        }
+        private void SwitchCaptchaVariant()
+        {
+            currentCaptchaVariantIndex = (currentCaptchaVariantIndex + 1) % CaptchaHelper.VariantsCount;
+            ShowCaptcha();
         }
 
 
