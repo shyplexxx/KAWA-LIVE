@@ -58,45 +58,7 @@ namespace KP
             InitializeComponent();
             InactivityManager.OnUserInactive += HandleSystemLockByInactivity;
 
-            // 1. Возвращаем button2 родной светлый стиль (как было изначально)
-            this.button2.BackColor = System.Drawing.Color.FromArgb(248, 250, 252);
-            this.button2.ForeColor = System.Drawing.Color.FromArgb(71, 85, 105);
-            this.button2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button2.FlatAppearance.BorderSize = 1;
-            this.button2.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(203, 213, 225);
-            this.button2.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(241, 245, 249);
-            this.button2.Font = this.btnLogin.Font;
-
-            // 2. Фиксируем строго одинаковую высоту 52 px для обеих кнопок, чтобы последняя строка таблицы не растягивала button2
-            this.tlpForm.RowStyles[11] = new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 52F);
-            this.tlpForm.RowStyles[12] = new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 66F);
-
-            this.btnLogin.Dock = System.Windows.Forms.DockStyle.Top;
-            this.btnLogin.Height = 52;
-            this.btnLogin.Margin = new System.Windows.Forms.Padding(6, 0, 0, 0);
-
-            this.button2.Dock = System.Windows.Forms.DockStyle.Top;
-            this.button2.Height = 52;
-            this.button2.Margin = new System.Windows.Forms.Padding(6, 14, 0, 0);
-
-
-
-            // 1. Крупный заголовок (18pt) остаётся на 0, так как у него самый широкий встроенный отступ шрифта
-            this.label1.Margin = new System.Windows.Forms.Padding(0);
-
-            // 2. Подзаголовок и все подписи (9.5–9.75pt) сдвигаем на 2 px вправо под букву «В» заголовка
-            this.labelSubtitle.Margin = new System.Windows.Forms.Padding(2, 3, 0, 0);
-            this.label3.Margin = new System.Windows.Forms.Padding(2, 0, 0, 0);
-            this.label2.Margin = new System.Windows.Forms.Padding(2, 0, 0, 0);
-            this.label5.Margin = new System.Windows.Forms.Padding(2, 4, 0, 0);
-            this.label4.Margin = new System.Windows.Forms.Padding(2, 0, 0, 0);
-
-            // 3. Поля ввода, капчу и кнопки сдвигаем на 6 px вправо, чтобы левая рамка совпала с текстом
-            this.comboBoxLogin.Margin = new System.Windows.Forms.Padding(6, 4, 0, 0);
-            this.textBoxPassword.Margin = new System.Windows.Forms.Padding(6, 4, 0, 0);
-            this.tlpCaptcha.Margin = new System.Windows.Forms.Padding(6, 4, 0, 0);
-            this.btnLogin.Margin = new System.Windows.Forms.Padding(6, 0, 0, 0);
-            this.button2.Margin = new System.Windows.Forms.Padding(6, 8, 0, 0);
+            dis();
 
 
 
@@ -384,6 +346,25 @@ namespace KP
 
             if (string.Equals(login, defLogin, StringComparison.OrdinalIgnoreCase) && password == defPass)
             {
+                while (!BackupHelper.CanConnectToServer(out string err) || !BackupHelper.DatabaseExists())
+                {
+                    ModernMessageBox.Show(
+                        $"Ошибка подключения к СУБД или база данных не найдена!\n{err}\n\nНажмите ОК, чтобы перейти к настройке строки подключения.",
+                        "Требуется настройка БД",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error
+                    );
+
+                    using (var settingsForm = new DbSettingsForm())
+                    {
+                        // Если пользователь закрыл окно настроек крестиком или нажал «Отмена» — отменяем вход
+                        if (settingsForm.ShowDialog(this) != DialogResult.OK)
+                        {
+                            return false;
+                        }
+                    }
+                }
+
                 SessionManager.CurrentUserFullName = defFio;
                 SessionManager.Urole = "1"; // Права администратора (открывает AdminForm)
                 SessionManager.CurrentUserId = 0; // Не хранится в БД
@@ -396,8 +377,6 @@ namespace KP
             {
                 try
                 {
-                    
-                    
                     conn.Open();
                     int empId = 0;
                     string fullName = string.Empty;
@@ -406,32 +385,26 @@ namespace KP
 
                     string query = "SELECT EmployeeID, EmployeeFIO AS FullName, EmployeePassword, EmployeeRoleID AS rolee " +
                                    "FROM employee WHERE EmployeeLogin = @login LIMIT 1";
-                    
 
                     using (MySqlCommand cmd = new MySqlCommand(query, conn))
                     {
                         cmd.Parameters.AddWithValue("@login", login);
-                        
 
                         using (MySqlDataReader reader = cmd.ExecuteReader())
                         {
                             if (reader.Read())
                             {
-
                                 empId = Convert.ToInt32(reader["EmployeeID"]);
                                 fullName = reader["FullName"]?.ToString() ?? "";
                                 dbPass = reader["EmployeePassword"]?.ToString() ?? "";
                                 role = reader["rolee"]?.ToString() ?? "";
-
                             }
-
-
                         }
                     }
 
                     if (PasswordHasher.VerifyPassword(password, dbPass, out bool needsRehash))
                     {
-                        // 3. Если пароль лежал в базе в открытом виде — сразу переводим его в SHA-256
+                        // Если пароль лежал в базе в открытом виде — сразу переводим его в SHA-256
                         if (needsRehash)
                         {
                             string newHash = PasswordHasher.HashPassword(password);
@@ -460,6 +433,7 @@ namespace KP
             }
             return false;
         }
+
 
         private int currentCaptchaVariantIndex = 0;
         private void ShowCaptcha()
@@ -608,6 +582,48 @@ namespace KP
         private void label6_Click(object sender, EventArgs e)
         {
             new DbSettingsForm().ShowDialog(this);
+        }
+
+        public void dis()
+        {
+            // 1. Возвращаем button2 родной светлый стиль (как было изначально)
+            this.button2.BackColor = System.Drawing.Color.FromArgb(248, 250, 252);
+            this.button2.ForeColor = System.Drawing.Color.FromArgb(71, 85, 105);
+            this.button2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.button2.FlatAppearance.BorderSize = 1;
+            this.button2.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(203, 213, 225);
+            this.button2.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(241, 245, 249);
+            this.button2.Font = this.btnLogin.Font;
+
+            // 2. Фиксируем строго одинаковую высоту 52 px для обеих кнопок, чтобы последняя строка таблицы не растягивала button2
+            this.tlpForm.RowStyles[11] = new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 52F);
+            this.tlpForm.RowStyles[12] = new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 66F);
+
+            this.btnLogin.Dock = System.Windows.Forms.DockStyle.Top;
+            this.btnLogin.Height = 52;
+            this.btnLogin.Margin = new System.Windows.Forms.Padding(6, 0, 0, 0);
+
+            this.button2.Dock = System.Windows.Forms.DockStyle.Top;
+            this.button2.Height = 52;
+            this.button2.Margin = new System.Windows.Forms.Padding(6, 14, 0, 0);
+
+
+
+            // 1. Крупный заголовок (18pt) остаётся на 0, так как у него самый широкий встроенный отступ шрифта
+            this.label1.Margin = new System.Windows.Forms.Padding(0);
+
+            // 2. Подзаголовок и все подписи (9.5–9.75pt) сдвигаем на 2 px вправо под букву «В» заголовка
+            this.labelSubtitle.Margin = new System.Windows.Forms.Padding(2, 3, 0, 0);
+            this.label2.Margin = new System.Windows.Forms.Padding(2, 0, 0, 0);
+            this.label5.Margin = new System.Windows.Forms.Padding(2, 4, 0, 0);
+            this.label4.Margin = new System.Windows.Forms.Padding(2, 0, 0, 0);
+
+            // 3. Поля ввода, капчу и кнопки сдвигаем на 6 px вправо, чтобы левая рамка совпала с текстом
+            this.comboBoxLogin.Margin = new System.Windows.Forms.Padding(6, 4, 0, 0);
+            this.textBoxPassword.Margin = new System.Windows.Forms.Padding(6, 4, 0, 0);
+            this.tlpCaptcha.Margin = new System.Windows.Forms.Padding(6, 4, 0, 0);
+            this.btnLogin.Margin = new System.Windows.Forms.Padding(6, 0, 0, 0);
+            this.button2.Margin = new System.Windows.Forms.Padding(6, 8, 0, 0);
         }
 
         private void HandleSystemLockByInactivity()

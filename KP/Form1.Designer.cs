@@ -38,7 +38,6 @@
             this.tlpForm = new System.Windows.Forms.TableLayoutPanel();
             this.label1 = new System.Windows.Forms.Label();
             this.labelSubtitle = new System.Windows.Forms.Label();
-            this.label3 = new System.Windows.Forms.Label();
             this.comboBoxLogin = new System.Windows.Forms.ComboBox();
             this.label2 = new System.Windows.Forms.Label();
             this.textBoxPassword = new System.Windows.Forms.TextBox();
@@ -130,7 +129,6 @@
             this.tlpForm.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.tlpForm.Controls.Add(this.label1, 0, 1);
             this.tlpForm.Controls.Add(this.labelSubtitle, 0, 2);
-            this.tlpForm.Controls.Add(this.label3, 0, 3);
             this.tlpForm.Controls.Add(this.comboBoxLogin, 0, 2);
             this.tlpForm.Controls.Add(this.label2, 0, 5);
             this.tlpForm.Controls.Add(this.textBoxPassword, 0, 6);
@@ -184,19 +182,6 @@
             this.labelSubtitle.Size = new System.Drawing.Size(492, 22);
             this.labelSubtitle.TabIndex = 65;
             this.labelSubtitle.Text = "Введите учетные данные для продолжения";
-            // 
-            // label3
-            // 
-            this.label3.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.label3.Font = new System.Drawing.Font("Segoe UI Semibold", 9.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.label3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(65)))), ((int)(((byte)(85)))));
-            this.label3.Location = new System.Drawing.Point(0, 125);
-            this.label3.Margin = new System.Windows.Forms.Padding(0);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(492, 36);
-            this.label3.TabIndex = 57;
-            this.label3.Text = "Логин";
-            this.label3.TextAlign = System.Drawing.ContentAlignment.BottomLeft;
             // 
             // comboBoxLogin
             // 
@@ -390,7 +375,6 @@
         private System.Windows.Forms.Button button2;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.TextBox textBoxPassword;
-        private System.Windows.Forms.Label label3;
         private System.Windows.Forms.ComboBox comboBoxLogin;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Button btnLogin;
