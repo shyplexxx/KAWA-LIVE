@@ -89,7 +89,7 @@ namespace KP
             this.label4.Margin = new System.Windows.Forms.Padding(2, 0, 0, 0);
 
             // 3. Поля ввода, капчу и кнопки сдвигаем на 6 px вправо, чтобы левая рамка совпала с текстом
-            this.textBoxLogin.Margin = new System.Windows.Forms.Padding(6, 4, 0, 0);
+            this.comboBoxLogin.Margin = new System.Windows.Forms.Padding(6, 4, 0, 0);
             this.textBoxPassword.Margin = new System.Windows.Forms.Padding(6, 4, 0, 0);
             this.tlpCaptcha.Margin = new System.Windows.Forms.Padding(6, 4, 0, 0);
             this.btnLogin.Margin = new System.Windows.Forms.Padding(6, 0, 0, 0);
@@ -158,7 +158,9 @@ namespace KP
         {
             if (blockTimeRemaining > 0) return;
 
-            string login = textBoxLogin.Text.Trim();
+            string login = comboBoxLogin.SelectedValue?.ToString()
+               ?? (comboBoxLogin.SelectedItem as UserAccountItem)?.Login
+               ?? string.Empty;
             string password = textBoxPassword.Text.Trim();
 
 
@@ -255,6 +257,8 @@ namespace KP
 
         private async void Form1_Load(object sender, EventArgs e)
         {
+            LoadUsersIntoComboBox();
+
 
             DS();
 
@@ -433,7 +437,9 @@ namespace KP
 
         private void ResetForm()
         {
-            textBoxLogin.Text = "";
+            if (comboBoxLogin.Items.Count > 0)
+                comboBoxLogin.SelectedIndex = 0;
+
             textBoxPassword.Text = "";
             textBoxCaptcha.Text = "";
             pictureBoxCaptcha.Visible = false;
