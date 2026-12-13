@@ -11,6 +11,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Configuration;
 
 
 namespace KP
@@ -117,7 +118,18 @@ namespace KP
 
         private void LoadUsersIntoComboBox()
         {
+            
+
             var items = new System.Collections.Generic.List<UserAccountItem>();
+
+            string defLogin = ConfigurationManager.AppSettings["DefaultAdminLogin"] ?? "admin";
+            string defFio = ConfigurationManager.AppSettings["DefaultAdminFIO"] ?? "Администратор системы (по умолчанию)";
+
+            items.Add(new UserAccountItem
+            {
+                FullName = defFio,
+                Login = defLogin
+            });
 
             try
             {
