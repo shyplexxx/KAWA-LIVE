@@ -110,5 +110,25 @@ namespace KP
             this.DialogResult = DialogResult.OK;
             this.Close();
         }
+
+        public static bool CanConnectToServer(out string errorMessage)
+        {
+            try
+            {
+                string connStr = $"server={Settings.Default.host};user={Settings.Default.user};password={Settings.Default.pass};charset=utf8mb4;";
+                using (var con = new MySqlConnection(connStr))
+                {
+                    con.Open();
+                    errorMessage = null;
+                    return true;
+                }
+            }
+            catch (Exception ex)
+            {
+                errorMessage = ex.Message;
+                return false;
+            }
+        }
+
     }
 }
