@@ -141,5 +141,21 @@ namespace KP
                 try { file.Delete(); } catch { }
             }
         }
+
+        public static string GetDefaultDumpPath()
+        {
+            string localDump = Path.Combine(Application.StartupPath, "database", "motosalon_dump.sql");
+            if (File.Exists(localDump)) return localDump;
+
+            // Поиск вверх по каталогам (при запуске из Visual Studio bin\Debug)
+            DirectoryInfo dir = new DirectoryInfo(Application.StartupPath);
+            while (dir != null)
+            {
+                string candidate = Path.Combine(dir.FullName, "database", "auto_backup_2026-12-10_23-59-07_Manager.sql");
+                if (File.Exists(candidate)) return candidate;
+                dir = dir.Parent;
+            }
+            return null;
+        }
     }
 }
