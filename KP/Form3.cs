@@ -9,6 +9,7 @@ namespace KP // Укажи пространство имён твоего про
     public partial class Form3 : Form
     {
         private readonly int _article;
+        private readonly int _sale;
         string host = Properties.Settings.Default.host;
         string user = Properties.Settings.Default.user;
         string password = Properties.Settings.Default.pass;
@@ -20,13 +21,14 @@ namespace KP // Укажи пространство имён твоего про
         // Свойство, чтобы форма оформления заказа (NewOrder) могла забрать выбранное количество
         public int SelectedCount { get; private set; } = 0;
 
-        public Form3(int article)
+        public Form3(int article, int sale)
         {
             InitializeComponent();
             dis();
 
 
             _article = article;
+            _sale = sale;
 
             // Привязываем кнопки закрытия и добавления
             btnCloseTop.Click += (s, e) => { this.DialogResult = DialogResult.Cancel; this.Close(); };
@@ -104,6 +106,30 @@ namespace KP // Укажи пространство имён твоего про
                             LoadProductImage(imageName);
                         }
                     }
+                }
+
+                label1.Text = Convert.ToString(_sale) + " %";
+                if (label1.Text == "0 %")
+                {
+                    label1.Text = Convert.ToString(_sale) + " %";
+                }
+                else if (label1.Text == "5 %")
+                {
+                    label1.Text = "-" + Convert.ToString(_sale) + " %";
+                    label1.BackColor = Color.FromArgb(236, 253, 245); // Мягкий зеленый
+                    label1.ForeColor = Color.FromArgb(4, 120, 87);
+                }
+                else if (label1.Text == "10 %")
+                {
+                    label1.Text = "-" + Convert.ToString(_sale) + " %";
+                    label1.BackColor = Color.FromArgb(236, 253, 245); // Мягкий зеленый
+                    label1.ForeColor = Color.FromArgb(4, 120, 87);
+                }
+                else if (label1.Text == "15 %")
+                {
+                    label1.Text = "-" + Convert.ToString(_sale) + " %";
+                    label1.BackColor = Color.FromArgb(236, 253, 245); // Мягкий зеленый
+                    label1.ForeColor = Color.FromArgb(4, 120, 87);
                 }
             }
             catch (Exception ex)
@@ -212,6 +238,11 @@ namespace KP // Укажи пространство имён твоего про
         }
 
         private void pnlInfoCard_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void pnlFooter_Paint(object sender, PaintEventArgs e)
         {
 
         }

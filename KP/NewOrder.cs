@@ -460,6 +460,8 @@ namespace KP
             if (e.RowIndex < 0) return;
 
             int article = Convert.ToInt32(dataGridView2.Rows[e.RowIndex].Cells["Артикул"].Value);
+            int discountPercent = GetCurrentDiscountPercent();
+
 
             // Создаем полупрозрачную вуаль поверх текущего окна оформления заказа
             using (Form backdrop = new Form())
@@ -473,7 +475,7 @@ namespace KP
                 backdrop.ShowInTaskbar = false;
                 backdrop.Show(this);
 
-                using (Form3 detailsForm = new Form3(article))
+                using (Form3 detailsForm = new Form3(article, discountPercent))
                 {
                     if (detailsForm.ShowDialog(backdrop) == DialogResult.OK && detailsForm.SelectedCount > 0)
                     {
@@ -483,6 +485,7 @@ namespace KP
                 }
             }
         }
+        
 
         private void dis()
         {
