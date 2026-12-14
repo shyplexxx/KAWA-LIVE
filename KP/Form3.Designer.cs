@@ -50,6 +50,7 @@
             this.btnCancel = new System.Windows.Forms.Button();
             this.numCount = new System.Windows.Forms.NumericUpDown();
             this.lblQtyCaption = new System.Windows.Forms.Label();
+            this.label1 = new System.Windows.Forms.Label();
             this.pnlHeader.SuspendLayout();
             this.pnlMain.SuspendLayout();
             this.tlpCards.SuspendLayout();
@@ -96,7 +97,7 @@
             this.lblArticleBadge.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(56)))), ((int)(((byte)(189)))), ((int)(((byte)(248)))));
             this.lblArticleBadge.Location = new System.Drawing.Point(35, 50);
             this.lblArticleBadge.Name = "lblArticleBadge";
-            this.lblArticleBadge.Size = new System.Drawing.Size(118, 20);
+            this.lblArticleBadge.Size = new System.Drawing.Size(96, 15);
             this.lblArticleBadge.TabIndex = 1;
             this.lblArticleBadge.Text = "Артикул: 100001";
             // 
@@ -107,7 +108,7 @@
             this.lblHeaderTitle.ForeColor = System.Drawing.Color.White;
             this.lblHeaderTitle.Location = new System.Drawing.Point(32, 16);
             this.lblHeaderTitle.Name = "lblHeaderTitle";
-            this.lblHeaderTitle.Size = new System.Drawing.Size(284, 32);
+            this.lblHeaderTitle.Size = new System.Drawing.Size(221, 25);
             this.lblHeaderTitle.TabIndex = 2;
             this.lblHeaderTitle.Text = "Yamaha Grizzly 700 EPS";
             // 
@@ -181,6 +182,7 @@
             // 
             this.pnlInfoCard.BackColor = System.Drawing.Color.White;
             this.pnlInfoCard.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.pnlInfoCard.Controls.Add(this.label1);
             this.pnlInfoCard.Controls.Add(this.txtDescription);
             this.pnlInfoCard.Controls.Add(this.lblDescCaption);
             this.pnlInfoCard.Controls.Add(this.lblCategory);
@@ -222,7 +224,7 @@
             this.lblDescCaption.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
             this.lblDescCaption.Location = new System.Drawing.Point(27, 187);
             this.lblDescCaption.Name = "lblDescCaption";
-            this.lblDescCaption.Size = new System.Drawing.Size(208, 20);
+            this.lblDescCaption.Size = new System.Drawing.Size(165, 15);
             this.lblDescCaption.TabIndex = 1;
             this.lblDescCaption.Text = "Описание и характеристики:";
             // 
@@ -258,7 +260,7 @@
             this.lblStock.Location = new System.Drawing.Point(28, 92);
             this.lblStock.Name = "lblStock";
             this.lblStock.Padding = new System.Windows.Forms.Padding(11, 4, 11, 4);
-            this.lblStock.Size = new System.Drawing.Size(245, 29);
+            this.lblStock.Size = new System.Drawing.Size(211, 25);
             this.lblStock.TabIndex = 4;
             this.lblStock.Text = "● В наличии на складе: 3 шт.";
             // 
@@ -269,7 +271,7 @@
             this.lblPrice.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
             this.lblPrice.Location = new System.Drawing.Point(24, 43);
             this.lblPrice.Name = "lblPrice";
-            this.lblPrice.Size = new System.Drawing.Size(264, 41);
+            this.lblPrice.Size = new System.Drawing.Size(218, 32);
             this.lblPrice.TabIndex = 5;
             this.lblPrice.Text = "1 450 000,00 руб.";
             // 
@@ -280,7 +282,7 @@
             this.lblPriceCaption.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
             this.lblPriceCaption.Location = new System.Drawing.Point(27, 20);
             this.lblPriceCaption.Name = "lblPriceCaption";
-            this.lblPriceCaption.Size = new System.Drawing.Size(163, 20);
+            this.lblPriceCaption.Size = new System.Drawing.Size(130, 15);
             this.lblPriceCaption.TabIndex = 6;
             this.lblPriceCaption.Text = "Розничная стоимость:";
             // 
@@ -297,6 +299,7 @@
             this.pnlFooter.Name = "pnlFooter";
             this.pnlFooter.Size = new System.Drawing.Size(1093, 76);
             this.pnlFooter.TabIndex = 1;
+            this.pnlFooter.Paint += new System.Windows.Forms.PaintEventHandler(this.pnlFooter_Paint);
             // 
             // btnAddToCart
             // 
@@ -340,7 +343,7 @@
             0,
             0});
             this.numCount.Name = "numCount";
-            this.numCount.Size = new System.Drawing.Size(96, 32);
+            this.numCount.Size = new System.Drawing.Size(96, 27);
             this.numCount.TabIndex = 2;
             this.numCount.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             this.numCount.Value = new decimal(new int[] {
@@ -356,9 +359,20 @@
             this.lblQtyCaption.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
             this.lblQtyCaption.Location = new System.Drawing.Point(32, 26);
             this.lblQtyCaption.Name = "lblQtyCaption";
-            this.lblQtyCaption.Size = new System.Drawing.Size(242, 23);
+            this.lblQtyCaption.Size = new System.Drawing.Size(197, 19);
             this.lblQtyCaption.TabIndex = 3;
             this.lblQtyCaption.Text = "Количество для добавления:";
+            // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.Font = new System.Drawing.Font("Segoe UI", 26.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.label1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
+            this.label1.Location = new System.Drawing.Point(303, 31);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(29, 47);
+            this.label1.TabIndex = 7;
+            this.label1.Text = ";";
             // 
             // Form3
             // 
@@ -412,5 +426,7 @@
         private System.Windows.Forms.Button btnCancel;
 
         #endregion
+
+        private System.Windows.Forms.Label label1;
     }
 }
