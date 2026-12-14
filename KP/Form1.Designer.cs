@@ -118,7 +118,7 @@
             this.label6.Font = new System.Drawing.Font("Segoe UI Semibold", 9.5F, System.Drawing.FontStyle.Bold);
             this.label6.Location = new System.Drawing.Point(536, 9);
             this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(93, 21);
+            this.label6.Size = new System.Drawing.Size(76, 17);
             this.label6.TabIndex = 1;
             this.label6.Text = "Настройки";
             this.label6.Click += new System.EventHandler(this.label6_Click);
@@ -195,7 +195,7 @@
             this.comboBoxLogin.Location = new System.Drawing.Point(0, 62);
             this.comboBoxLogin.Margin = new System.Windows.Forms.Padding(0, 4, 0, 0);
             this.comboBoxLogin.Name = "comboBoxLogin";
-            this.comboBoxLogin.Size = new System.Drawing.Size(492, 36);
+            this.comboBoxLogin.Size = new System.Drawing.Size(492, 29);
             this.comboBoxLogin.TabIndex = 56;
             // 
             // label2
@@ -221,7 +221,7 @@
             this.textBoxPassword.Location = new System.Drawing.Point(0, 207);
             this.textBoxPassword.Margin = new System.Windows.Forms.Padding(0, 4, 0, 0);
             this.textBoxPassword.Name = "textBoxPassword";
-            this.textBoxPassword.Size = new System.Drawing.Size(492, 34);
+            this.textBoxPassword.Size = new System.Drawing.Size(492, 29);
             this.textBoxPassword.TabIndex = 58;
             this.textBoxPassword.UseSystemPasswordChar = true;
             // 
@@ -288,10 +288,10 @@
             this.textBoxCaptcha.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.textBoxCaptcha.Font = new System.Drawing.Font("Segoe UI", 13.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.textBoxCaptcha.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(23)))), ((int)(((byte)(42)))));
-            this.textBoxCaptcha.Location = new System.Drawing.Point(217, 13);
+            this.textBoxCaptcha.Location = new System.Drawing.Point(217, 16);
             this.textBoxCaptcha.Margin = new System.Windows.Forms.Padding(6, 0, 0, 0);
             this.textBoxCaptcha.Name = "textBoxCaptcha";
-            this.textBoxCaptcha.Size = new System.Drawing.Size(275, 37);
+            this.textBoxCaptcha.Size = new System.Drawing.Size(275, 31);
             this.textBoxCaptcha.TabIndex = 62;
             // 
             // btnLogin

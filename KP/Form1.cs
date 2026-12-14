@@ -187,7 +187,7 @@ namespace KP
                     InactivityManager.Instance.Start();
                     this.Hide();
 
-                    using (AdminForm mainForm = new AdminForm())
+                    using (ManagerForm mainForm = new ManagerForm())
                     {
                         mainForm.ShowDialog();
                     }
@@ -203,7 +203,7 @@ namespace KP
                     InactivityManager.Instance.Start();
                     this.Hide();
 
-                    using (AdminForm mainForm = new AdminForm())
+                    using (Kassir mainForm = new Kassir())
                     {
                         mainForm.ShowDialog();
                     }
